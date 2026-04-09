@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playground Feature Research Hub — Grade 3</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;1,400&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange:    #D4611A;
+    --orange-lt: #FFF3E8;
+    --navy:      #1B3A6B;
+    --blue:      #2E5DA8;
+    --blue-lt:   #D6E4F7;
+    --text:      #1E1E1E;
+    --muted:     #666;
+    --border:    #E0DFD9;
+    --bg:        #FAF9F6;
+    --white:     #FFFFFF;
+    --radius:    14px;
+    --radius-sm: 9px;
+  }
+
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 15px;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  .header {
+    background: var(--orange);
+    padding: 22px 28px 18px;
+  }
+  .header h1 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 24px; font-weight: 800;
+    color: #fff; letter-spacing: -0.3px;
+  }
+  .header p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+    margin-top: 5px; line-height: 1.5;
+  }
+
+  .filters {
+    display: flex; gap: 9px; flex-wrap: wrap;
+    padding: 16px 28px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+  }
+  .pill {
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px; font-weight: 700;
+    padding: 6px 16px; border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: var(--white); color: var(--muted);
+    cursor: pointer; transition: all 0.15s;
+  }
+  .pill:hover { border-color: var(--orange); color: var(--orange); }
+  .pill.active { background: var(--orange); color: #fff; border-color: var(--orange); }
+
+  .detail-panel {
+    margin: 18px 28px 0;
+    background: var(--white);
+    border: 2px solid var(--blue);
+    border-radius: var(--radius);
+    overflow: hidden; display: none;
+    animation: slideIn 0.18s ease;
+  }
+  .detail-panel.open { display: block; }
+  @keyframes slideIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
+
+  .detail-top {
+    padding: 18px 24px;
+    display: flex; align-items: center; gap: 16px;
+    background: var(--blue-lt);
+    border-bottom: 1px solid var(--border);
+  }
+  .detail-icon {
+    width: 58px; height: 58px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; flex-shrink: 0;
+  }
+  .detail-name {
+    font-family: 'Nunito', sans-serif;
+    font-size: 20px; font-weight: 800; color: var(--navy);
+  }
+  .detail-cat { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .close-btn {
+    margin-left: auto;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--muted); background: var(--white);
+    border: 1.5px solid var(--border); border-radius: 8px;
+    padding: 6px 14px; cursor: pointer; flex-shrink: 0;
+  }
+  .close-btn:hover { color: var(--text); }
+
+  .detail-body { padding: 20px 24px; }
+
+  .detail-cols {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  @media (max-width: 620px) { .detail-cols { grid-template-columns: 1fr; } }
+
+  .section-lbl {
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px; font-weight: 800;
+    color: var(--muted); text-transform: uppercase;
+    letter-spacing: 0.6px; margin-bottom: 8px;
+  }
+  .detail-desc {
+    font-size: 14px; color: var(--text); line-height: 1.7;
+  }
+  .dim-row {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px;
+  }
+  .dim-box {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 14px;
+  }
+  .dim-box .dl { font-size: 10px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
+  .dim-box .dv { font-family: 'Nunito', sans-serif; font-size: 17px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+  .tag-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 14px; }
+  .tag {
+    font-size: 11px; font-weight: 600;
+    padding: 4px 10px; border-radius: 20px;
+    border: 1px solid var(--border); color: var(--muted);
+  }
+
+  .qs-box {
+    background: var(--orange-lt);
+    border: 1.5px solid #f0c49a;
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+  }
+  .qs-box h3 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px; font-weight: 800; color: var(--orange);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px;
+  }
+  .qs-item {
+    font-size: 14px; color: var(--text);
+    padding: 8px 0; border-bottom: 1px solid #f0c49a;
+    line-height: 1.5; display: flex; gap: 8px;
+  }
+  .qs-item:last-child { border-bottom: none; }
+  .qs-num {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800; color: var(--orange);
+    flex-shrink: 0; min-width: 24px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 16px; padding: 18px 28px 32px;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    overflow: hidden;
+  }
+  .card:hover { border-color: #aaa; box-shadow: 0 3px 14px rgba(0,0,0,0.08); }
+  .card.selected { border: 2.5px solid var(--blue); box-shadow: 0 0 0 3px rgba(46,93,168,0.12); }
+
+  .card-accent { height: 5px; }
+  .card-top {
+    padding: 14px 16px 10px;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .card-icon {
+    width: 46px; height: 46px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .card-name {
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px; font-weight: 800;
+    color: var(--navy); line-height: 1.2;
+  }
+  .card-cat { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+  .card-dims {
+    display: flex; gap: 8px; padding: 0 16px 10px; flex-wrap: wrap;
+  }
+  .dim-badge {
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--navy); background: var(--bg);
+    border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px;
+  }
+  .dim-badge .dl {
+    font-size: 10px; font-weight: 600; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.3px; display: block; margin-bottom: 1px;
+  }
+
+  .card-desc {
+    font-size: 13px; color: var(--muted);
+    line-height: 1.55; padding: 0 16px 14px;
+  }
+
+  .empty { grid-column:1/-1; padding:48px; text-align:center; color:var(--muted); font-size:15px; }
+
+  .howto {
+    background: var(--navy); padding: 14px 28px;
+    font-size: 13px; color: rgba(255,255,255,0.78); line-height: 1.6;
+  }
+  .howto b { color: #fff; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🏗️ Playground Feature Research Hub</h1>
+  <p>Research Resource</p>
+</div>
+
+<div class="filters" id="filters"></div>
+<div id="detail" class="detail-panel"></div>
+<div class="grid" id="grid"></div>
+
+<div class="howto">
+  <b>How to use:</b> Tap a feature card to read the full description and answer the research questions.
+  Choose <b>one feature</b> for your playground and record its length and width in your Research Note.
+</div>
+
+<script>
+const features = [
+  { id:1, name:"Climbing wall", cat:"Active play", emoji:"🧗", bg:"#B5D4F4", accent:"#2E5DA8",
+    length:"3 m", width:"3 m", height:"2.5 m",
+    desc:"A vertical or angled wall with colourful hand-holds that children use to climb up, across, or down. Climbing walls build upper-body strength, coordination, and problem-solving skills.",
+    tags:["Physical","Challenge","Strength"],
+    questions:["What is this feature? Describe it in your own words.","Why did your team choose this feature for your playground?","How does this feature help children? Think about skills or wellbeing."] },
+  { id:2, name:"Sensory path", cat:"Inclusive", emoji:"👣", bg:"#C0DD97", accent:"#3B6D11",
+    length:"10 m", width:"1 m", height:"Ground level",
+    desc:"A painted or textured path on the ground with shapes, numbers, and patterns children step on. It helps children with different learning needs calm down and focus.",
+    tags:["Inclusive","Sensory","Low cost"],
+    questions:["What is this feature? Describe it in your own words.","Why did your team choose this feature for your playground?","How does this feature support children who learn differently?"] },
+  { id:3, name:"Inclusive swing set", cat:"Inclusive", emoji:"🪁", bg:"#F4C0D1", accent:"#993556",
+    length:"5 m", width:"2 m", height:"2.4 m",
+    desc:"A swing frame that includes a bucket seat for young children and a flat platform seat for wheelchair users. Everyone can swing together side by side.",
+    tags:["Inclusive","Classic","Social"],
+    questions:["What is this feature? Describe it in your own words.","Why did your team choose this feature for your playground?","What makes this swing set different from a standard one?"] },
+  { id:4, name:"Sand play area", cat:"Creative play", emoji:"⏳", bg:"#FAC775", accent:"#854F0B",
+    length:"4 m", width:"4 m", height:"0.3 m raised",
+    desc:"A raised or sunken sandbox where children dig, build, and pour. Sand play develops creativity, fine motor skills, and social skills as children work together on projects.",
+    tags:["Creative","Social","Classic"],
+    questions:["What is this feature? Describe it in your own words.","Why did your team choose this feature for your playground?","What skills do children practise when they play in a sandbox?"] },
+  { id:5, name:"Balance beam trail", cat:"Active play", emoji:"🤸", bg:"#9FE1CB", accent:"#0F6E56",
+    length:"8 m", width:"1 m", height:"0.3 m",
+    desc:"A series of low beams, stepping logs, and wobbly platforms set in a trail. Children walk, balance, and jump between them to improve core strength and coordination.",
+    tags:["Physical","Balance","Trail"],
+    questions:["What is this feature? Describe it in your own words.","Why did your team choose this feature for your playground?","Why is it important for the beams to be low to the ground?"] },
+  { id:6, name:"Water play fountain", cat:"Creative play", emoji:"💧", bg:"#85B7EB", accent:"#185FA5",
+    length:"3 m", width:"3 m", height:"0.5 m",
+    desc:"A splash pad or ground-level fountain where jets of water spray up from the ground on hot days. No deep water means it is safe for children of all ages.",
+    tags:["Sensory","Summer","Water"],
+    questions:["What is this feature? Describe it in your own words.","Why did your team choose this feature for your playground?","In which season would children enjoy this feature the most, and why?"] },
+  { id:7, name:"Slide tower", cat:"Active play", emoji:"🛝", bg:"#F0997B", accent:"#993C1D",
+    length:"4 m", width:"4 m", height:"3 m",
+    desc:"A freestanding tower with steps or a climbing net leading to one or more slides. It is often the centrepiece of a playground and the most popular feature with children.",
+    tags:["Classic","Popular","Challenge"],
+    questions:["What is this feature? Describe it in your own words.","Why did your team choose this feature for your playground?","What safety features are usually included with a slide tower?"] },
+  { id:8, name:"Outdoor classroom", cat:"Learning", emoji:"📚", bg:"#CECBF6", accent:"#3C3489",
+    length:"6 m", width:"5 m", height:"Open air",
+    desc:"A shaded area with benches, a chalkboard wall, and planting boxes where lessons can happen outside. It connects maths, science, and art to the natural world around the school.",
+    tags:["Learning","Shaded","Flexible"],
+    questions:["What is this feature? Describe it in your own words.","Why did your team choose this feature for your playground?","Which school subjects could be taught in an outdoor classroom?"] },
+  { id:9, name:"Basketball half-court", cat:"Sports", emoji:"🏀", bg:"#97C459", accent:"#3B6D11",
+    length:"7 m", width:"6 m", height:"Open air",
+    desc:"A painted half-court with a hoop and backboard. Children play basketball, shoot hoops, and invent their own games. It also works as a general multi-sport area for other activities.",
+    tags:["Sports","Team","Large"],
+    questions:["What is this feature? Describe it in your own words.","Why did your team choose this feature for your playground?","What other games or sports could children play on this court?"] },
+  { id:10, name:"Nature garden", cat:"Learning", emoji:"🌱", bg:"#C0DD97", accent:"#3B6D11",
+    length:"5 m", width:"3 m", height:"Open air",
+    desc:"Raised planting beds where children grow flowers, vegetables, and herbs. A nature garden teaches science, responsibility, and patience and can even produce food for the school canteen.",
+    tags:["Science","Calming","Green"],
+    questions:["What is this feature? Describe it in your own words.","Why did your team choose this feature for your playground?","What could students grow here and how does that link to science lessons?"] },
+  { id:11, name:"Hopscotch grid", cat:"Active play", emoji:"🎯", bg:"#FAC775", accent:"#854F0B",
+    length:"2 m", width:"5 m", height:"Ground level",
+    desc:"A painted grid of numbered squares on the ground. Children jump, count, and take turns. Hopscotch is one of the oldest playground games in the world and needs very little space.",
+    tags:["Classic","Maths","Small"],
+    questions:["What is this feature? Describe it in your own words.","Why did your team choose this feature for your playground?","How does hopscotch help children practise maths without realising it?"] },
+  { id:12, name:"Quiet reading corner", cat:"Inclusive", emoji:"📖", bg:"#ED93B1", accent:"#72243E",
+    length:"3 m", width:"3 m", height:"Open air",
+    desc:"A shaded nook with soft seating, books in a weatherproof box, and plants. It gives children who need a calm, quiet space a place to rest, read, or chat with a friend.",
+    tags:["Inclusive","Calm","Wellbeing"],
+    questions:["What is this feature? Describe it in your own words.","Why did your team choose this feature for your playground?","Why is it important to have a quiet space in a busy playground?"] },
+];
+
+const cats = ["All", ...[...new Set(features.map(f => f.cat))]];
+let active = "All", selected = null;
+
+const filtersEl = document.getElementById("filters");
+const gridEl    = document.getElementById("grid");
+const detailEl  = document.getElementById("detail");
+
+function renderFilters() {
+  filtersEl.innerHTML = "";
+  cats.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "pill" + (active === c ? " active" : "");
+    b.textContent = c;
+    b.onclick = () => { active = c; selected = null; closeDetail(); render(); };
+    filtersEl.appendChild(b);
+  });
+}
+
+function openDetail(f) {
+  selected = f.id;
+  detailEl.innerHTML = `
+    <div class="detail-top">
+      <div class="detail-icon" style="background:${f.bg}">${f.emoji}</div>
+      <div>
+        <div class="detail-name">${f.name}</div>
+        <div class="detail-cat">${f.cat}</div>
+      </div>
+      <button class="close-btn" onclick="closeDetail()">✕ Close</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-cols">
+        <div>
+          <div class="section-lbl">About this feature</div>
+          <p class="detail-desc">${f.desc}</p>
+          <div class="dim-row">
+            <div class="dim-box"><div class="dl">Length</div><div class="dv">${f.length}</div></div>
+            <div class="dim-box"><div class="dl">Width</div><div class="dv">${f.width}</div></div>
+          </div>
+          <div class="tag-row">${f.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+        </div>
+        <div class="qs-box">
+          <h3>Research questions — answer these in your note</h3>
+          ${f.questions.map((q,i) => `<div class="qs-item"><span class="qs-num">Q${i+1}.</span><span>${q}</span></div>`).join("")}
+        </div>
+      </div>
+    </div>`;
+  detailEl.classList.add("open");
+  detailEl.scrollIntoView({ behavior:"smooth", block:"nearest" });
+  document.querySelectorAll(".card").forEach(c => c.classList.toggle("selected", +c.dataset.id === f.id));
+}
+
+function closeDetail() {
+  detailEl.classList.remove("open");
+  selected = null;
+  document.querySelectorAll(".card").forEach(c => c.classList.remove("selected"));
+}
+window.closeDetail = closeDetail;
+
+function render() {
+  renderFilters();
+  const shown = active === "All" ? features : features.filter(f => f.cat === active);
+  if (!shown.length) { gridEl.innerHTML = `<div class="empty">No features found.</div>`; return; }
+  gridEl.innerHTML = "";
+  shown.forEach(f => {
+    const card = document.createElement("div");
+    card.className = "card" + (selected === f.id ? " selected" : "");
+    card.dataset.id = f.id;
+    card.innerHTML = `
+      <div class="card-accent" style="background:${f.accent}"></div>
+      <div class="card-top">
+        <div class="card-icon" style="background:${f.bg}">${f.emoji}</div>
+        <div>
+          <div class="card-name">${f.name}</div>
+          <div class="card-cat">${f.cat}</div>
+        </div>
+      </div>
+      <div class="card-dims">
+        <div class="dim-badge"><span class="dl">Length</span>${f.length}</div>
+        <div class="dim-badge"><span class="dl">Width</span>${f.width}</div>
+      </div>
+      <div class="card-desc">${f.desc.slice(0,90)}…</div>`;
+    card.onclick = () => openDetail(f);
+    gridEl.appendChild(card);
+  });
+}
+
+render();
+</script>
+</body>
+</html>
